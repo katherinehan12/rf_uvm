@@ -1,4 +1,4 @@
-class rf_sequence extends uvm_sequence_item;
+class rf_item extends uvm_sequence_item;
     rand bit        reset, clk_en;
     rand bit [2:0]  rs, rt, rd;
     rand bit [15:0] rd_result_data;
@@ -10,9 +10,9 @@ class rf_sequence extends uvm_sequence_item;
     logic [15:0] rs_data, rt_data, rd_data;
     logic        carry_out, borrow_out;
 
-    `uvm_object_utils(rf_sequence)
+    `uvm_object_utils(rf_item)
 
-    function new(string name = "rf_sequence");
+    function new(string name = "rf_item");
         super.new(name);
     endfunction
 
