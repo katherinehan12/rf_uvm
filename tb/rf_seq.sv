@@ -2,7 +2,7 @@ class rf_seq extends uvm_sequence #(rf_item);
     `uvm_object_utils(rf_seq)
 
     function new(string name = "rf_seq");
-        super.new(name)
+        super.new(name);
     endfunction
 
     task body();
@@ -21,4 +21,4 @@ class rf_seq extends uvm_sequence #(rf_item);
             finish_item(item);
         end
     endtask
-endclasss
+endclass

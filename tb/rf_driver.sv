@@ -15,7 +15,7 @@ class rf_driver extends uvm_driver #(rf_item);
             `uvm_fatal("NOVIF", "virtual interface not found for rf_driver")
     endfunction
 
-    task run_phase(uvm_phase);
+    task run_phase(uvm_phase phase);
         rf_item item;
         init_pins();
         forever begin
@@ -40,7 +40,7 @@ class rf_driver extends uvm_driver #(rf_item);
         vif.drv_cb.borrow_pi         <= 0;
     endtask
 
-    task drive_sequence(rf_item item);
+    task drive_item(rf_item item);
         vif.drv_cb.reset_pi          <= item.reset;
         vif.drv_cb.clk_en_pi         <= item.clk_en;
         vif.drv_cb.rs_pi             <= item.rs;
