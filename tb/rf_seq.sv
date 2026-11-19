@@ -20,5 +20,11 @@ class rf_seq extends uvm_sequence #(rf_item);
                 `uvm_error("RAND", "randomize failed")
             finish_item(item);
         end
+
+        item = rf_item::type_id::create("item");
+        start_item(item);
+        if (!item.randomize() with { reset == 0; clk_en == 0; write_rd == 0; })
+            `uvm_error("RAND", "randomize failed")
+        finish_item(item);
     endtask
 endclass

@@ -41,6 +41,7 @@ class rf_driver extends uvm_driver #(rf_item);
     endtask
 
     task drive_item(rf_item item);
+        @(vif.drv_cb); // Wait one clock cycle
         vif.drv_cb.reset_pi          <= item.reset;
         vif.drv_cb.clk_en_pi         <= item.clk_en;
         vif.drv_cb.rs_pi             <= item.rs;
@@ -53,6 +54,5 @@ class rf_driver extends uvm_driver #(rf_item);
         vif.drv_cb.imm_pi            <= item.imm;
         vif.drv_cb.carry_pi          <= item.carry;
         vif.drv_cb.borrow_pi         <= item.borrow;
-        @(vif.drv_cb); // Wait one clock cycle
     endtask
 endclass
