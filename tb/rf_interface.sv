@@ -20,7 +20,7 @@ interface rf_interface (input logic clk_pi);
     endclocking
 
     // Monitoring clock block
-    clocking mon_crb @(posedge clk_pi);
+    clocking mon_cb @(posedge clk_pi);
         default input #1step;
         input clk_en_pi, reset_pi, rs_pi, rt_pi, rd_pi, rd_result_data_pi, write_rd_pi,
         movi_lower_pi, movi_higher_pi, imm_pi, carry_pi, borrow_pi,

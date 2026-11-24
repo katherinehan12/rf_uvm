@@ -21,10 +21,4 @@ module tb_top;
         $dumpfile("waves.vcd");
         $dumpvars(0, tb_top);
     end
-
-    always @(posedge clk)
-        $display("%4t | rst=%b en=%b wr=%b rd=%0d data=%h movil=%b movih=%b imm=%h | rs=%0d rs_d=%h",
-        $time, intf.reset_pi, intf.clk_en_pi, intf.write_rd_pi, intf.rd_pi,
-        intf.rd_result_data_pi, intf.movi_lower_pi, intf.movi_higher_pi, intf.imm_pi,
-        intf.rs_pi, intf.rs_data_po);
 endmodule
