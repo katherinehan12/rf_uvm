@@ -6,6 +6,7 @@ package rf_pkg;
     `include "rf_driver.sv"
     `include "rf_monitor.sv"
     `include "rf_agent.sv"
+    `include "rf_scoreboard.sv"
     `include "rf_env.sv"
     `include "rf_basic_test.sv"
 endpackage
