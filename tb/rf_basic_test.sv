@@ -14,6 +14,7 @@ class rf_basic_test extends uvm_test;
     task run_phase(uvm_phase phase);
         rf_seq seq = rf_seq::type_id::create("seq");
         phase.raise_objection(this);
+        seq.num_items = 500;
         seq.start(env.agent.sequencer);
         #100ns;
         phase.drop_objection(this);

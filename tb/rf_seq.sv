@@ -5,6 +5,7 @@ class rf_seq extends uvm_sequence #(rf_item);
         super.new(name);
     endfunction
 
+    int unsigned num_items = 30;
     task body();
         rf_item item;
         item = rf_item::type_id::create("item");
@@ -13,7 +14,7 @@ class rf_seq extends uvm_sequence #(rf_item);
             `uvm_error("RAND", "randomize failed")
         finish_item(item); // Hand to driver
 
-        repeat (30) begin
+        repeat (num_items) begin
             item = rf_item::type_id::create("item");
             start_item(item);
             if(!item.randomize())
