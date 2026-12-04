@@ -29,6 +29,11 @@ class rf_item extends uvm_sequence_item;
         (movi_lower || movi_higher) -> write_rd;
     }
 
+    constraint c_corners {
+        rd_result_data dist {16'h0000 := 5, 16'hFFFF := 5, [16'h0001:16'hFFFE] :/ 90};
+        imm dist {8'h00 := 5, 8'hFF := 5, [8'h01:8'hFE] :/ 90};
+    }
+
     // Printing
     virtual function string convert2string();
         return $sformatf("rst=%0b en=%0b rs=%0d rt=%0d rd=%0d wr=%0b movil=%0b movih=%0b imm=%02h data=%04h cin=%0b bin=%0b | rs_d=%h rt_d=%h rd_d=%h c=%b b=%b",

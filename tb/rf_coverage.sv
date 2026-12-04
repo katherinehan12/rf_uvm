@@ -100,7 +100,31 @@ class rf_coverage extends uvm_subscriber #(rf_item);
         cg = new();
     endfunction
 
+    function void show(string name, real pct);
+        if (pct < 100.0) begin
+        `uvm_info("COV", $sformatf("  incomplete: %-12s %5.1f%%", name, pct), UVM_LOW)
+        end
+    endfunction
+
     function void report_phase(uvm_phase phase);
-        `uvm_info("COV", $sformatf("functional coverage = %0.1f%%", cg.get_inst_coverage()), UVM_LOW)
+        `uvm_info("COV", $sformatf("total functional coverage = %0.1f%%", cg.get_inst_coverage()), UVM_LOW)
+        show("cp_op",        cg.cp_op.get_inst_coverage());
+        show("cp_wop",       cg.cp_wop.get_inst_coverage());
+        show("cp_dest",      cg.cp_dest.get_inst_coverage());
+        show("cp_rs",        cg.cp_rs.get_inst_coverage());
+        show("cp_rt",        cg.cp_rt.get_inst_coverage());
+        show("cp_data",      cg.cp_data.get_inst_coverage());
+        show("cp_imm",       cg.cp_imm.get_inst_coverage());
+        show("cp_raw",       cg.cp_raw.get_inst_coverage());
+        show("cp_pre_upper", cg.cp_pre_upper.get_inst_coverage());
+        show("cp_pre_lower", cg.cp_pre_lower.get_inst_coverage());
+        show("cp_en",        cg.cp_en.get_inst_coverage());
+        show("cp_wr",        cg.cp_wr.get_inst_coverage());
+        show("cp_rst",       cg.cp_rst.get_inst_coverage());
+        show("cp_flags",     cg.cp_flags.get_inst_coverage());
+        show("x_wop_dest",   cg.x_wop_dest.get_inst_coverage());
+        show("x_en_wr",      cg.x_en_wr.get_inst_coverage());
+        show("x_rst_en",     cg.x_rst_en.get_inst_coverage());
+        show("x_flags_wr",   cg.x_flags_wr.get_inst_coverage());
     endfunction
 endclass
