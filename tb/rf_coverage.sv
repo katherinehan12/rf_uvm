@@ -7,6 +7,7 @@ class rf_coverage extends uvm_subscriber #(rf_item);
     op_e op; // What kind of cycle it was
     bit raw_hit; // Read of the register being written
     bit pre_upper_nz, pre_lower_nz; // Byte of the destination before the write
+    int unsigned op_count [op_e];
 
     function op_e classify(rf_item t);
         if (t.reset)
@@ -27,6 +28,7 @@ class rf_coverage extends uvm_subscriber #(rf_item);
     function void write(rf_item t);
         item = t;
         op = classify(t);
+        op_count[op]++;
         raw_hit = (op inside {OP_FULL, OP_MOVIL, OP_MOVIH}) && (t.rs == t.rd || t.rt == t.rd);
         pre_upper_nz = (t.rd_data[15:8] !== 8'h00);
         pre_lower_nz = (t.rd_data[7:0] !== 8'h00);
@@ -107,6 +109,16 @@ class rf_coverage extends uvm_subscriber #(rf_item);
     endfunction
 
     function void report_phase(uvm_phase phase);
+        begin
+            op_e o;
+            o = o.first();
+            forever begin
+                `uvm_info("COV", $sformatf("  %-12s %0d", o.name(), op_count.exists(o) ? op_count[o] : 0), UVM_LOW)
+                if (o == o.last()) break;
+                    o = o.next();
+            end
+        end
+        /**
         `uvm_info("COV", $sformatf("total functional coverage = %0.1f%%", cg.get_inst_coverage()), UVM_LOW)
         show("cp_op",        cg.cp_op.get_inst_coverage());
         show("cp_wop",       cg.cp_wop.get_inst_coverage());
@@ -126,5 +138,6 @@ class rf_coverage extends uvm_subscriber #(rf_item);
         show("x_en_wr",      cg.x_en_wr.get_inst_coverage());
         show("x_rst_en",     cg.x_rst_en.get_inst_coverage());
         show("x_flags_wr",   cg.x_flags_wr.get_inst_coverage());
+        **/
     endfunction
 endclass
