@@ -45,12 +45,27 @@ module rf_assertions (
     seen_reset |-> !$isunknown({rs_data_po, rt_data_po, rd_data_po, carry_po, borrow_po}))
     else $error("A5 a_no_x failed @%0t", $time);
 
-  int unsigned n_reset, n_hold, n_movil, n_movih;
-  c_reset: cover property (@(posedge clk_pi) reset_pi) n_reset++;
-  c_hold:  cover property (@(posedge clk_pi) seen_reset && !reset_pi && !clk_en_pi) n_hold++;
-  c_movil: cover property (@(posedge clk_pi) seen_reset && !reset_pi && clk_en_pi && write_rd_pi && movi_lower_pi) n_movil++;
-  c_movih: cover property (@(posedge clk_pi) seen_reset && !reset_pi && clk_en_pi && write_rd_pi && movi_higher_pi && !movi_lower_pi) n_movih++;
-  final $display("RF_ASSERT trigger counts: reset=%0d hold=%0d movil=%0d movih=%0d", n_reset, n_hold, n_movil, n_movih);
+  int unsigned n_reset, n_hold, n_en, n_movil, n_movih;
+  int unsigned n_movil_checked, n_movih_checked;
+  bit movil_q, movih_q;
+  logic [2:0] rd_q;
+
+  always @(posedge clk_pi) begin
+    if (reset_pi === 1'b1) n_reset++;
+    if (seen_reset && !reset_pi && !clk_en_pi) n_hold++;
+    if (seen_reset && !reset_pi &&  clk_en_pi) n_en++;
+    if (seen_reset && !reset_pi && clk_en_pi && write_rd_pi && movi_lower_pi) n_movil++;
+    if (seen_reset && !reset_pi && clk_en_pi && write_rd_pi && movi_higher_pi && !movi_lower_pi) n_movih++;
+
+    // did the previous cycle's movi write get read back this cycle? (non-vacuous checks)
+    if (movil_q && (rs_pi == rd_q || rt_pi == rd_q)) n_movil_checked++;
+    if (movih_q && (rs_pi == rd_q || rt_pi == rd_q)) n_movih_checked++;
+    movil_q <= seen_reset && !reset_pi && clk_en_pi && write_rd_pi && movi_lower_pi;
+    movih_q <= seen_reset && !reset_pi && clk_en_pi && write_rd_pi && movi_higher_pi && !movi_lower_pi;
+    rd_q    <= rd_pi;
+  end
+
+  final $display("RF_ASSERT trigger counts: reset=%0d hold=%0d enabled=%0d movil=%0d movih=%0d | merge checks that actually compared a value: movil=%0d movih=%0d", n_reset, n_hold, n_en, n_movil, n_movih, n_movil_checked, n_movih_checked);
   initial $display("RF_ASSERT: bound at %m");
 endmodule
 
