@@ -118,7 +118,7 @@ class rf_coverage extends uvm_subscriber #(rf_item);
                     o = o.next();
             end
         end
-        /**
+        
         `uvm_info("COV", $sformatf("total functional coverage = %0.1f%%", cg.get_inst_coverage()), UVM_LOW)
         show("cp_op",        cg.cp_op.get_inst_coverage());
         show("cp_wop",       cg.cp_wop.get_inst_coverage());
@@ -138,6 +138,6 @@ class rf_coverage extends uvm_subscriber #(rf_item);
         show("x_en_wr",      cg.x_en_wr.get_inst_coverage());
         show("x_rst_en",     cg.x_rst_en.get_inst_coverage());
         show("x_flags_wr",   cg.x_flags_wr.get_inst_coverage());
-        **/
+        
     endfunction
 endclass

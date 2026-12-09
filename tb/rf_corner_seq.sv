@@ -46,12 +46,12 @@ class rf_corner_seq extends uvm_sequence #(rf_item);
 
         // A movi bit WITHOUT a write: R9 says nothing changes
         repeat (5) begin
-        item = rf_item::type_id::create("item");
-        start_item(item);
-        item.c_legal.constraint_mode(0);
-        if (!item.randomize() with { reset == 0; clk_en == 1; write_rd == 0; movi_lower || movi_higher; })
-            `uvm_error("RAND", "randomize failed")
-        finish_item(item);
+            item = rf_item::type_id::create("item");
+            start_item(item);
+            item.c_legal.constraint_mode(0);
+            if (!item.randomize() with { reset == 0; clk_en == 1; write_rd == 0; movi_lower || movi_higher; })
+                `uvm_error("RAND", "randomize failed")
+            finish_item(item);
         end
 
         // Idle cycle
